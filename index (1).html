@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radif Muhit Roudro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: one calm column on a white field; a drifting node network clusters on the right edge like the reference image. Sections: photo + name, about, information desk, contact. */
+:root {
+  --bg: #f7f8f8;
+  --fg: #111314;
+  --muted: #5b6064;
+  --line: #d6d9db;
+  --node: #15181a;
+  --panel: #ffffff;
+  --accent: #15181a;
+  --accent-fg: #f7f8f8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1011; --fg: #eceeef; --muted: #9aa0a4; --line: #2a2f32;
+    --node: #e6e8e9; --panel: #14171a; --accent: #eceeef; --accent-fg: #0e1011;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1011; --fg: #eceeef; --muted: #9aa0a4; --line: #2a2f32;
+  --node: #e6e8e9; --panel: #14171a; --accent: #eceeef; --accent-fg: #0e1011;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  overflow-x: hidden;
+}
+#net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+
+nav { display: flex; justify-content: flex-end; gap: 1.5rem; padding-block: 20px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
+nav a:hover, nav a:focus-visible { color: var(--fg); border-bottom-color: var(--fg); outline: none; }
+
+section { padding-block: clamp(56px, 10vw, 104px); }
+h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.5rem; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+
+/* 1. Hero */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 70vh; justify-content: center; }
+.avatar {
+  --size: clamp(150px, 34vw, 210px);
+  width: var(--size); height: var(--size); border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel);
+  padding: 0; overflow: hidden; position: relative;
+  display: grid; place-items: center; color: var(--muted);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--bg) 70%, transparent), 0 0 0 9px var(--line);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.avatar:hover, .avatar:focus-visible { transform: scale(1.03); outline: none; }
+.avatar:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar svg { width: 55%; height: 55%; }
+.avatar .hint { position: absolute; bottom: 14%; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.avatar.has-photo .hint { display: none; }
+
+.name-wrap { margin-top: 2.2rem; min-height: 3.6rem; }
+.name { font-size: clamp(2rem, 6vw, 3.2rem); display: inline-block; animation: pop 0.9s cubic-bezier(.2,1.4,.4,1) 0.35s backwards; }
+.name.replay { animation: none; }
+.role { color: var(--muted); margin: 0.5rem 0 0; animation: rise 0.8s ease 0.8s backwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(18px) scale(0.7); } 100% { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 2. About */
+.about p { font-size: clamp(1.05rem, 2.4vw, 1.25rem); max-width: 60ch; margin: 0; }
+
+/* 3. Information desk */
+.desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); margin: 0; }
+.desk div { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.desk dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.desk dd { margin: 0; font-family: var(--font-display); font-size: 1.1rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* 4. Contact */
+.contact-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; max-width: 560px; }
+.contact-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.contact-list .k { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; }
+.contact-list .v { font-family: var(--font-display); font-size: 1.05rem; overflow-wrap: anywhere; user-select: all; }
+.contact-list .txt { min-width: 0; }
+button.copy { flex: none; font: inherit; font-size: 0.8rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { background: var(--accent); color: var(--accent-fg); outline: none; }
+
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 560px) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  nav { justify-content: center; gap: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .name, .role { animation: none; }
+  .avatar { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<div class="page">
+  <nav aria-label="Sections">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#info">Information</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Section 1: round picture, name pops up underneath -->
+  <section class="hero" id="top">
+    <div class="avatar has-photo" id="avatar" tabindex="0" role="img" aria-label="Photo of Radif Muhit Roudro">
+      <img src="photo.jpg" alt="Radif Muhit Roudro">
+    </div>
+    <div class="name-wrap">
+      <h1 class="name" id="name">Radif Muhit Roudro</h1>
+    </div>
+  </section>
+
+  <!-- Section 2: About -->
+  <section id="about" class="about">
+    <p class="eyebrow">About</p>
+    <p>Hello! I’m a student passionate about learning, discovering new things, and building a better future through knowledge and creativity.</p>
+  </section>
+
+  <!-- Section 3: Information desk -->
+  <section id="info">
+    <p class="eyebrow">Information desk</p>
+    <dl class="desk">
+      <div><dt>Name</dt><dd>Radif Muhit Roudro</dd></div>
+      <div><dt>Institution</dt><dd>Rajshahi Cantonment Public School and College</dd></div>
+      <div><dt>Class</dt><dd>Eleven</dd></div>
+      <div><dt>Roll</dt><dd>231</dd></div>
+      <div><dt>Form</dt><dd>Kadam</dd></div>
+      <div><dt>Email</dt><dd>roudro900024@gmail.com</dd></div>
+      <div><dt>Number</dt><dd>01345900024</dd></div>
+      <div><dt>Location</dt><dd>Rajshahi, Bangladesh</dd></div>
+    </dl>
+  </section>
+
+  <!-- Section 4: Contact -->
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let’s get in touch</h2>
+    <ul class="contact-list">
+      <li><span class="txt"><span class="k">Email</span><span class="v">roudro900024@gmail.com</span></span><button class="copy" type="button">Copy</button></li>
+      <li><span class="txt"><span class="k">Phone</span><span class="v">01345900024</span></span><button class="copy" type="button">Copy</button></li>
+      <li><span class="txt"><span class="k">Location</span><span class="v">Rajshahi, Bangladesh</span></span><button class="copy" type="button">Copy</button></li>
+    </ul>
+  </section>
+
+  <footer>&copy; <span id="yr">2026</span> Radif Muhit Roudro</footer>
+</div>
+
+<script>
+(function () {
+  var avatar = document.getElementById('avatar');
+
+  /* Name pops again when the picture is hovered or focused */
+  var nameEl = document.getElementById('name');
+  function replay() {
+    nameEl.style.animation = 'none';
+    void nameEl.offsetWidth;
+    nameEl.style.animation = '';
+  }
+  avatar.addEventListener('mouseenter', replay);
+  avatar.addEventListener('focus', replay);
+
+  /* Copy buttons */
+  document.querySelectorAll('button.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.parentNode.querySelector('.v');
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      var fallback = function () {
+        var rg = document.createRange(); rg.selectNodeContents(v);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+        b.textContent = 'Selected'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      };
+      try { navigator.clipboard.writeText(v.textContent).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Network background: nodes cluster toward the right edge */
+  var cv = document.getElementById('net'), cx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), nodes = [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodeColor = '#15181a', lineColor = '#9aa0a4';
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    nodeColor = cs.getPropertyValue('--node').trim() || nodeColor;
+  }
+  function seed() {
+    var count = W < 600 ? 46 : 90;
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      var t = Math.pow(Math.random(), 0.55); /* bias toward 1 = right side */
+      nodes.push({
+        x: (1 - (1 - t) * 0.75) * W * (0.55 + Math.random() * 0.45) + W * 0.28 * t,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
+        r: 0.8 + Math.random() * 2.4,
+        a: 0.25 + Math.random() * 0.75
+      });
+    }
+  }
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed(); readColors(); draw();
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    var maxD = W < 600 ? 110 : 150, i, j, a, b, d;
+    cx.strokeStyle = nodeColor; cx.lineWidth = 0.6;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j];
+        d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < maxD) { cx.globalAlpha = (1 - d / maxD) * 0.45 * Math.min(a.a, b.a) + 0.04; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+      }
+    }
+    cx.fillStyle = nodeColor;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i]; cx.globalAlpha = a.a * 0.85; cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+  var frame = 0;
+  function tick() {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i]; n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    if (++frame % 60 === 0) readColors();
+    draw();
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', resize);
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { readColors(); draw(); });
+  } catch (e) {}
+  new MutationObserver(function () { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  resize();
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
